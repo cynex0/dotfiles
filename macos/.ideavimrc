@@ -1,1 +1,5 @@
 set relativenumber number
+nmap <C-d> <C-d>zz
+nmap <C-u> <C-u>zz
+nmap <C-i> <C-i>zz
+nmap <C-o> <C-o>zz

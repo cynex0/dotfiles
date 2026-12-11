@@ -14,19 +14,17 @@ git clone git@github.com:cynex0/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 ```
 
-**macOS (fresh laptop):**
+**macOS (fresh laptop):** Install [Homebrew](https://brew.sh/) first, then run:
 ```bash
-./setup.sh
+bash setup.sh
 ```
+
+Use `bash setup.sh --configs-only` to link only the dotfiles (requires GNU Stow).
+If a file already exists and Stow reports a conflict, move or merge it yourself before rerunning.
 
 **Linux:**
 ```bash
 stow common linux
-```
-
-**macOS (manual):**
-```bash
-stow common macos
 ```
 
 ## Showcase
