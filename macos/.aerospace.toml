@@ -119,10 +119,10 @@ gaps.outer.right =      0
 
     # Vim-style window focus.
     # Up/down are allowed to cross workspace and monitor boundaries.
-    alt-h = 'focus --boundaries all-monitors-outer-frame left'
-    alt-j = 'focus --boundaries all-monitors-outer-frame down'
-    alt-k = 'focus --boundaries all-monitors-outer-frame up'
-    alt-l = 'focus --boundaries all-monitors-outer-frame right'
+    alt-h = 'exec-and-forget bash ~/.config/aerospace/focus.sh left'
+    alt-j = 'exec-and-forget bash ~/.config/aerospace/focus.sh down'
+    alt-k = 'exec-and-forget bash ~/.config/aerospace/focus.sh up'
+    alt-l = 'exec-and-forget bash ~/.config/aerospace/focus.sh right'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#move
     alt-shift-h = 'move left'
@@ -178,6 +178,7 @@ gaps.outer.right =      0
     alt-shift-semicolon = 'mode service'
 
     alt-t = 'layout horizontal vertical'
+    alt-f = 'layout floating tiling'
 
 # 'service' binding mode declaration.
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes

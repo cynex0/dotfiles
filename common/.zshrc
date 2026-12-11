@@ -10,7 +10,7 @@ plugins=(
   zsh-autocomplete
 )
 
-source $ZSH/oh-my-zsh.sh
+[[ -r "$ZSH/oh-my-zsh.sh" ]] && source "$ZSH/oh-my-zsh.sh"
 
 export EDITOR='nvim'
 
@@ -22,8 +22,9 @@ bindkey '\e[B' down-line-or-history
 bindkey '\eOB' down-line-or-history
 
 sp() {
-  local dir
-  dir=$(rg $HOME/source/ --hidden --files --no-ignore-vcs --null --glob '!{.git,node_modules,build,dist,target}' | xargs -0 -I {} dirname {} | awk '!x[$0]++' | fzf) && cd "$dir" && tmux new-session -A -s `basename $PWD`
+  local dir projects="$HOME/src"
+  [[ -d "$projects" ]] || projects="$HOME/source"
+  dir=$(rg "$projects/" --hidden --files --no-ignore-vcs --null --glob '!{.git,node_modules,build,dist,target}' | xargs -0 -I {} dirname {} | awk '!x[$0]++' | fzf) && cd "$dir" && tmux new-session -A -s "${PWD:t}"
 }
 autoload -Uz sp
 
@@ -33,4 +34,6 @@ sc() {
 }
 autoload -Uz sc
 
-[[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
+if [[ -r "$HOME/.zshrc.local" ]]; then
+  source "$HOME/.zshrc.local"
+fi

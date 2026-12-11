@@ -107,22 +107,18 @@ require 'lazy-bootstrap'
 -- [[ Configure and install plugins ]]
 require 'lazy-plugins'
 
-local client = vim.lsp.start_client {
-  name = 'cdecl_lsp',
-  cmd = { '/home/cynex/source/projects/cdecl-lsp/main' },
-}
-
-if not client then
-  vim.notify 'Failed to start cdecl-lsp'
-  return
+local cdecl = vim.fn.expand '~/source/projects/cdecl-lsp/main'
+if vim.fn.executable(cdecl) == 1 then
+  local client = vim.lsp.start_client { name = 'cdecl_lsp', cmd = { cdecl } }
+  if client then
+    vim.api.nvim_create_autocmd('FileType', {
+      pattern = { 'c', 'h' },
+      callback = function()
+        vim.lsp.buf_attach_client(0, client)
+      end,
+    })
+  end
 end
-
-vim.api.nvim_create_autocmd('FileType', {
-  pattern = { 'c', 'h' },
-  callback = function()
-    vim.lsp.buf_attach_client(0, client)
-  end,
-})
 
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et
